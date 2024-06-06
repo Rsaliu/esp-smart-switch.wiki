@@ -6,7 +6,7 @@ By default, This project uses key-value content in JSON. Key is always a string,
 Most of the communication between the main and the auxiliary boards will be based on request/response method.
 
 ### Request
-Requests generally have the following json structure.
+Requests generally have the following JSON structure.
 
 ```json
 {
@@ -25,7 +25,7 @@ Request are sent topics in the format below:
 **request**: request is to indicate that, this is a request and is expecting a response.  
 
 ### Response
-Response generally have the following json structure.
+Response generally have the following JSON structure.
 
 ```json
 {
@@ -50,6 +50,56 @@ In the Json payload for request above, the _request-type_ field present there ca
 | ------------- | ------------- |
 | GET_CONFIG  | Gets configuration of a device  |
 | UPDATE_CONFIG  | Updates configuration of a device(s)  |
+
+#### GET_CONFIG request
+
+This request is sent by downstream devices to get configuration from the server.
+
+Sample request:
+
+```json
+{
+    "request-type" : "GET_CONFIG",
+    "correlation-id" : "0721c215-7b1f-4270-a368-02c8302406f8",
+    "response-topic" : "sender-id/receiver-id/response",
+}
+```
+**Note**: Some requests do not have to have a payload field, as in the case of GET_CONFIG, there is no need for a payload. However, the payload can be added if necessary in the future.
+
+Sample response:
+
+```json
+{
+    "request-type" : "GET_CONFIG",
+    "correlation-id" : "0721c215-7b1f-4270-a368-02c8302406f8",
+    "payload" : {
+                 "device-info" : {
+                                   "device-name" : "string",
+                                   "device-type" : "TYPE_1|TYPE_2",
+                                   "role" : "MAIN|AUX",
+                                 },
+                 "site-info" : {
+                                   "site-id" : "string",
+                                   "site-name" : "string",
+                                 },
+                 "connected-load" : [
+                                      {
+                                        "name" : "string",
+                                        "capacity" : "string",
+                                        "type":"AC|DC",
+                                        "port":"PORT_1|PORT_2|PORT_N",
+                                      }
+                                 ],
+                 "ports" : [
+                                      {
+                                        "port" : "PORT_1",
+                                        "type" : "GPIO|USART|SPI|I2C",
+                                      }
+                                 ],
+
+                }
+}
+```
 
 
 
