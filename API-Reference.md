@@ -22,7 +22,7 @@ Request are sent topics in the format below:
 
 **sender-id**: ID of the sending device. \
 **receiver-id**: ID of the receiving device. \
-**request**: request is to indicate that, this is a request and is expecting a response. \
+**request**: request is to indicate that, this is a request and is expecting a response.  
 
 ### Response
 Response generally have the following json structure.
@@ -40,7 +40,7 @@ Response are sent topics in the format below:
 
 **sender-id**: ID of the sending device. \
 **receiver-id**: ID of the receiving device. \
-**response**: response is to indicate that, this is a response to a request. \
+**response**: response is to indicate that, this is a response to a request.  
 
 ### Request Type
 
