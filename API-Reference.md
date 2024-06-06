@@ -40,7 +40,17 @@ Response are sent topics in the format below:
 
 **sender-id**: ID of the sending device. \
 **receiver-id**: ID of the receiving device. \
-**response**: responseis to indicate that, this is a response to a request. \
+**response**: response is to indicate that, this is a response to a request. \
+
+### Request Type
+
+In the Json payload for request above, the _request-type_ field present there can have varying types which are listed in the table below:
+
+| Request Type  | Description |
+| ------------- | ------------- |
+| GET_CONFIG  | Gets configuration of a device  |
+| UPDATE_CONFIG  | Updates configuration of a device(s)  |
+
 
 
 
