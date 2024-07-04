@@ -18,7 +18,7 @@ Requests generally have the following JSON structure.
 ```
 Request are sent topics in the format below:
 
-`sender-id/receiver-id/request`
+`smart-switch/receiver-id/sender-id/request`
 
 **sender-id**: ID of the sending device. \
 **receiver-id**: ID of the receiving device. \
@@ -36,7 +36,7 @@ Response generally have the following JSON structure.
 ```
 Response are sent topics in the format below:
 
-`sender-id/receiver-id/response`
+`smart-switch/receiver-id/sender-id/response`
 
 **sender-id**: ID of the sending device. \
 **receiver-id**: ID of the receiving device. \
@@ -61,7 +61,7 @@ Sample request:
 {
     "request-type" : "GET_CONFIG",
     "correlation-id" : "0721c215-7b1f-4270-a368-02c8302406f8",
-    "response-topic" : "sender-id/receiver-id/response",
+    "response-topic" : "smart-switch/receiver-id/sender-id/response",
 }
 ```
 **Note**: Some requests do not have to have a payload field, as in the case of GET_CONFIG, there is no need for a payload. However, the payload can be added if necessary in the future.
